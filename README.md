@@ -4,10 +4,12 @@ Offline-first Point of Sale (POS) desktop application for **Thai Place Restauran
 
 **Developer:** Yossef Mansour
 
-## Download Latest Installer
+## Quick Downloads (No Login Required)
 
-* **[Download Latest Release (.dmg)](https://github.com/dunglhoang/Thai-Place-POS-Releases/releases/latest)**
+* **[Download Latest macOS Installer (.dmg)](https://github.com/dunglhoang/Thai-Place-POS-Releases/releases/latest)**
 * [Browse All Releases](https://github.com/dunglhoang/Thai-Place-POS-Releases/releases)
+* **[Windows Export Script (`Export-ThaiPlace-Windows-Backup.bat`)](https://github.com/dunglhoang/Thai-Place-POS-Releases/blob/main/Export-ThaiPlace-Windows-Backup.bat)** — one-click export of all staff, menu edits, prices, and settings from your Windows PC
+* **[Windows-to-Mac Migration Guide (`WINDOWS-TO-MAC-MIGRATION.md`)](https://github.com/dunglhoang/Thai-Place-POS-Releases/blob/main/WINDOWS-TO-MAC-MIGRATION.md)** — full step-by-step instructions
 
 ---
 
@@ -29,7 +31,7 @@ Offline-first Point of Sale (POS) desktop application for **Thai Place Restauran
 6. **Click Allow** when macOS prompts for access to your **Documents** folder *(required for automatic backups, settings recovery, and printer/Square configs)*.
 7. **Finish initial setup under the Standard user:**
    * **Default Manager PIN:** `9943` (change in **Manager → Settings → Change Manager PIN**).
-   * **Import existing staff & settings** (if moving from another PC/Mac — see Section 3 below), or add staff in **Manager → Staff**.
+   * **Import existing staff & settings** (if moving from a Windows PC — see Section 3 below), or add staff in **Manager → Staff**.
    * **Set Default Printer:** Open **System Settings → Printers & Scanners** under the Standard user and choose your receipt printer (avoid *"Last Printer Used"*).
    * *(Optional)* **Auto-launch on login:** Under the Standard user, go to **System Settings → General → Login Items & Extensions → Open at Login → `+`** → select **Thai Place POS**.
 
@@ -54,15 +56,15 @@ Offline-first Point of Sale (POS) desktop application for **Thai Place Restauran
 
 ---
 
-## 3. How to Import / Transfer Staff & Settings (Windows ↔ Mac)
+## 3. Migrating Staff, Menu, Prices & Settings from Windows PC to Mac
 
-Transfers all **staff members & PINs, custom menu edits, protein/extra prices, manager PIN, receipt copy count, gift cards, and regular customer orders**. Both plain-text Windows backups and hashed backups are supported.
+See the full step-by-step **[Windows-to-Mac Migration Guide](https://github.com/dunglhoang/Thai-Place-POS-Releases/blob/main/WINDOWS-TO-MAC-MIGRATION.md)**.
 
-### From an Existing Windows PC
-1. On the Windows PC, copy **`D:\Backups\ThaiPlace\latest.json`** (or **`Documents\ThaiPlaceBackups\latest.json`**) onto a USB drive (or place it in `/Users/Shared/` as Admin).
-2. Under the **Standard user** on the new Mac, open **Thai Place POS → Manager → Settings → Transfer Staff & Settings**.
-3. Click **Import Backup** and select `latest.json`.
-4. Review the detected items summary (leave *"Also import orders & shift history"* unchecked unless migrating mid-day) and click **Confirm & Reload**. *(Delete any temporary copy from `/Users/Shared/` or USB afterwards.)*
+### Quick Steps (from an Existing Windows PC)
+1. On the Windows PC, open **[Export-ThaiPlace-Windows-Backup.bat](https://github.com/dunglhoang/Thai-Place-POS-Releases/blob/main/Export-ThaiPlace-Windows-Backup.bat)** and click **Download raw file** *(no GitHub login needed)*.
+2. **Double-click `Export-ThaiPlace-Windows-Backup.bat`** on Windows (click **More info → Run anyway** if SmartScreen prompts). It automatically finds and merges your newest `latest.json` and `ThaiPlaceSettings.json` into one file on your Windows Desktop: **`ThaiPlace-Windows-Migration-YYYY-MM-DD.json`**.
+3. Copy **`ThaiPlace-Windows-Migration-YYYY-MM-DD.json`** to your Mac (USB drive, email, or iCloud).
+4. Under the **Standard user** on the Mac, open **Thai Place POS → Manager → Settings → Transfer Staff & Settings → Import Backup**, select that `.json` file, review the preview, and click **Confirm & Reload**. *(Plain-text Windows PINs are automatically upgraded to salted SHA-256 hashes on import.)*
 
 ### Between Any Two Machines (`v1.0.1+`)
 1. On the source machine: **Manager → Settings → Transfer Staff & Settings → Export Backup** (saves `thaiplace-backup-YYYY-MM-DD.json`).
@@ -70,20 +72,21 @@ Transfers all **staff members & PINs, custom menu edits, protein/extra prices, m
 
 ---
 
-## 4. Dine-In Square Terminal, 5+ Guests Tip & Printing
+## 4. Dine-In Square Terminal, Split Checks, 5+ Guests Tip & Printing
 
 * **Dine-In Square Terminal (`v1.0.2+`):**
   1. Sign into **https://developer.squareup.com** with your Square account, create an app, and copy your Sandbox or Production **Access Token**.
-  2. In **Manager → Settings → Card Terminal (Square)**, choose **Sandbox** or **Production**, click the **Paste** button to paste your token, click **Save & Test**, pick your **Location**, and click **Pair Terminal**.
-  3. On your Square Terminal: **Sign Out → Sign In → Use a Device Code** and enter the 6-character code shown on your Mac.
-  4. **Dine-In only:** Takeout stays on standard **Mark Paid** (no Square checkout). Cash payments are handled on the Mac POS (no 3% non-cash fee).
-* **5+ Guests Automatic 18% Tip & Receipt Tip Guide (`v1.0.2+`):**
-  * Dine-In checks for **5+ guests** automatically include **`Tip (18% for 5+ guests) $`** (Tip Guide hidden; Square Terminal skips tip screen).
-  * To exclude the 18% tip for a specific table/customer, check **`Exclude 18% Tip (show Tip Guide)`** right above **Print Check** — that check omits the 18% tip, prints the **15% / 18% / 20% Tip Guide**, and enables tipping on the Square Terminal.
-  * Dine-In checks for **under 5 guests** (without gratuity) automatically print the **15% / 18% / 20% Tip Guide** at the bottom of the receipt.
+  2. In **Manager → Settings → Card Terminal (Square)**, make sure it is **Enabled**, choose **Sandbox** or **Production**, paste your token, click **Save & Test**, pick your **Location**, name and **Pair** up to **2 Square Terminals**.
+  3. On each physical Square Terminal: **Sign Out → Sign In → Use a Device Code** and enter the 6-character code shown on your Mac.
+  4. **Dine-In only:** Takeout stays on standard **Mark Paid** (no Square checkout). You can toggle **Card Terminal** to **Disabled** anytime in Settings without losing your saved token or paired terminals.
+  5. **Back-to-Back Split Queue:** On split tables (2+ open checks), tap **Send All to \<Terminal\>** once so each guest's check automatically pushes to the same handheld terminal after the previous guest finishes tapping.
+* **5+ Guests Tip Cycle (`18% / 20% / Exclude`) & Split Evenly (`v1.0.2+`):**
+  * Dine-In tables with **5+ guests** default to **18% Tip** and include a 1-tap **`Tip: 18% ↻` → `Tip: 20% ↻` → `Exclude Tip ↻`** button on both the Table popup and Payment screen.
+  * **Split Evenly (`2` to Max Guests):** Prints every table dish, `Table Subtotal`, and `Your Share (1/N)` on each guest's check, carrying over the table's tip setting (or printing the **15% / 18% / 20% Tip Guide** when `< 5` guests or excluded).
+* **Optional Start / End Shift Register Count:** Enable or disable the opening/closing register cash count prompts in **Manager → Settings** (daily sales always reset automatically at 9:00 AM regardless of this setting).
 * **Receipt Copies & Printer Settings:**
   * Default is **2 copies** on place order (configurable 0–5 in **Manager → Settings → Receipts on Place Order**; reprints always print 1 copy).
-  * To tweak width, margins, font size, or lock a specific printer without rebuilding, edit `~/Documents/ThaiPlacePrintSettings.json` (find exact macOS printer names with `lpstat -p` in Terminal) and verify with **Test Print** in **Manager → Settings**.
+  * To tweak width, margins, font size, or lock a specific printer without rebuilding, edit `~/Documents/ThaiPlacePrintSettings.json` (find exact macOS printer names with `lpstat -p` in Terminal) and verify with **Test Print** in **Manager → Sales**.
 * **Backups & Optional iCloud Sync:**
   * Backups save automatically to `~/Documents/ThaiPlaceBackups/` (`latest.json`, 7 days of hourly backups, 365 days of daily backups) and `~/Documents/ThaiPlaceSettings.json`.
   * If enabling **iCloud Drive → Desktop & Documents Folders** on the Standard user (recommended with a dedicated free store Apple Account, no credit card needed), make sure **Optimize Mac Storage** is turned **OFF** so full local files always stay on disk offline.
