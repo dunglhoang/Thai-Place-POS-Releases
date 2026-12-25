@@ -36,21 +36,20 @@ The Windows export script automatically locates and merges your newest backup (`
    - `C:\Users\<You>\Documents\ThaiPlaceBackups\`
    - `C:\Users\<You>\OneDrive\Documents\ThaiPlaceBackups\`
    - `Documents\ThaiPlaceSettings.json` (and OneDrive `Documents`)
-5. When finished, it saves one clean file right on your **Windows Desktop**:
-   ```text
-   ThaiPlace-Windows-Migration-YYYY-MM-DD.json
-   ```
-   and displays a summary showing the exact count of staff, menu items, gift cards, regulars, and orders packed.
+5. When finished, it saves **two files** right on your **Windows Desktop**:
+   - **`ThaiPlace-Windows-Migration-YYYY-MM-DD.json`** — the file you will import into Thai Place POS on your Mac (contains staff, PINs, menu edits, prices, gift cards, regulars, and recent orders).
+   - **`ThaiPlace-Windows-OldBackups-YYYY-MM-DD.zip`** — a complete archive of all historical `backup-*.json` files and settings from Windows for long-term record-keeping.
+   It also displays a summary showing the exact count of staff, menu items, gift cards, regulars, orders, and archived backup files packed.
 
 ---
 
-## Step 2: Copy the Export File to Your Mac
+## Step 2: Copy the Files to Your Mac
 
-Move **`ThaiPlace-Windows-Migration-YYYY-MM-DD.json`** from the Windows Desktop to your Mac using any of these methods:
+Move **`ThaiPlace-Windows-Migration-YYYY-MM-DD.json`** (and optionally **`ThaiPlace-Windows-OldBackups-YYYY-MM-DD.zip`**) from the Windows Desktop to your Mac using any of these methods:
 - **USB flash drive** *(fastest and completely offline)*
 - **Email / Google Drive / iCloud Drive**
 
-> **Standard vs. Admin macOS User Tip:** If you run Thai Place POS under a **Standard macOS user** account on the Mac, copy the `.json` file into that Standard user's **Downloads** or **Desktop** folder (or temporarily into `/Users/Shared/` and delete it after importing).
+> **Standard vs. Admin macOS User Tip:** If you run Thai Place POS under a **Standard macOS user** account on the Mac, copy the `.json` file into that Standard user's **Downloads** or **Desktop** folder (or temporarily into `/Users/Shared/` and delete it after importing). Save the `.zip` archive in a separate folder such as **`~/Documents/ThaiPlaceBackups-WindowsArchive/`** so the Mac's automatic backup cleanup never touches your historical Windows records.
 
 ---
 
